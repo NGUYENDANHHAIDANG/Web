@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register Account</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --muted: #94a3b8;
+      --text: #e5e7eb;
+      --accent: #60a5fa;
+      --danger: #e11d48;
+      --ring: rgba(96,165,250,.25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: linear-gradient(120deg,#0b1220,#0f172a 55%,#111827);
+      color: var(--text); font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+      min-height: 100vh; display: grid; place-items: center; padding: 24px;
+    }
+    .card {
+      width: 100%; max-width: 860px; background: rgba(17,24,39,.8);
+      backdrop-filter: blur(10px); border: 1px solid rgba(148,163,184,.15);
+      border-radius: 18px; padding: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: .3px; }
+    p.sub { margin: 0 0 20px; color: var(--muted); }
+    form { display: grid; gap: 14px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 720px) { .row { grid-template-columns: 1fr; } }
+    .field { display: grid; gap: 6px; }
+    label { font-size: 14px; color: var(--muted); }
+    .input, select {
+      width: 100%; padding: 12px 12px; border-radius: 12px;
+      border: 1px solid rgba(148,163,184,.2);
+      background: rgba(2,6,23,.6); color: var(--text);
+      outline: none; transition: box-shadow .15s, border-color .15s, background .15s;
+    }
+    .input::placeholder { color: #94a3b87a; }
+    .input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 6px var(--ring); }
+    .input.error, select.error { border-color: var(--danger); box-shadow: 0 0 0 6px rgba(225,29,72,.12); }
+    .error-text { color: var(--danger); font-size: 12px; min-height: 14px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .inline { display: inline-flex; align-items: center; gap: 8px; }
+    .btn {
+      appearance: none; border: 0; padding: 12px 16px; border-radius: 12px;
+      background: linear-gradient(135deg,#2563eb,#60a5fa);
+      color: white; font-weight: 600; letter-spacing: .25px; cursor: pointer;
+      transition: transform .05s ease, filter .2s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .terms { margin-top: 6px; }
+    .footer { margin-top: 8px; font-size: 14px; color: var(--muted); }
+    a { color: #93c5fd; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hint { font-size: 12px; color: #93c5fd; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Register Account</h1>
+    <p class="sub">Fill in all the information below. Required fields include: Full name, Phone number, Username, Email, Gender, Password, Confirm password, and Agree to terms.</p>
+
+    <form id="register-form" novalidate>
+      <div class="row">
+        <div class="field">
+          <label for="username">Username *</label>
+          <input class="input" id="username" name="username" placeholder="e.g. john123" minlength="4" required>
+          <small class="error-text"></small>
+        </div>
+        <div class="field">
+          <label for="fullname">Full Name *</label>
+          <input class="input" id="fullname" name="fullname" placeholder="e.g. John Smith" required>
+          <small class="error-text"></small>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="email">Email *</label>
+          <input class="input" id="email" type="email" name="email" placeholder="e.g. john@gmail.com" required>
+          <small class="error-text"></small>
+        </div>
+        <div class="field">
+          <label for="phone">Phone Number *</label>
+          <input class="input" id="phone" type="tel" name="phone" placeholder="0xxxxxxxxx or +84xxxxxxxxx"
+                 required pattern="^(0\d{9}|(\+?84)\d{9,10})$">
+          <small class="error-text"></small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="address">Address</label>
+        <input class="input" id="address" name="address" placeholder="Street, city, country">
+        <small class="error-text"></small>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="gender">Gender *</label>
+          <select class="input" id="gender" name="gender" required>
+            <option value="">-- Select gender --</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+          <small class="error-text"></small>
+        </div>
+        <div class="field">
+          <label for="password">Password *</label>
+          <input class="input" id="password" name="password" type="password"
+                 placeholder="Min 8 chars incl. upper, lower, number, symbol"
+                 required
+                 pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$">
+          <small class="error-text"></small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="confirm">Confirm Password *</label>
+        <input class="input" id="confirm" name="confirm" type="password" placeholder="Re-enter password" required>
+        <small class="error-text"></small>
+      </div>
+
+      <label class="inline terms">
+        <input id="agreeTerms" type="checkbox" required>
+        I agree to the <a href="terms.html">Terms of Use</a> and <a href="#">Privacy Policy</a> *
+      </label>
+      <small class="error-text" data-for="agreeTerms"></small>
+
+      <label class="inline">
+        <input type="checkbox" name="subscribe">
+        Subscribe to promotional emails
+      </label>
+
+      <button class="btn" type="submit">Register</button>
+      <div class="footer">Already have an account? <a href="login.html">Login here</a></div>
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('register-form');
+      if (!form) return;
+
+      const get = (nameOrId) => form.querySelector('[name="' + nameOrId + '"]') || document.getElementById(nameOrId);
+      const setError = (el, msg) => {
+        const field = el.closest('.field') || form;
+        const small = field ? field.querySelector('.error-text') : form.querySelector('.error-text[data-for="' + el.id + '"]');
+        el.classList.toggle('error', !!msg);
+        if (small) small.textContent = msg || '';
+      };
+      const clearAll = () => form.querySelectorAll('.error-text').forEach(s => s.textContent = '');
+
+      form.addEventListener('submit', (e) => {
+        clearAll();
+        let hasError = false;
+
+        const username = get('username');
+        const fullname = get('fullname');
+        const email = get('email');
+        const phone = get('phone');
+        const address = get('address');
+        const gender = get('gender');
+        const password = get('password');
+        const confirm = get('confirm');
+        const agreeTerms = document.getElementById('agreeTerms');
+
+        // Username
+        if (!username.value.trim()) {
+          setError(username, 'Please enter a username.');
+          hasError = true;
+        } else if (username.value.trim().length < 4) {
+          setError(username, 'Username must be at least 4 characters.');
+          hasError = true;
+        } else setError(username, '');
+
+        // Full name
+        if (!fullname.value.trim()) {
+          setError(fullname, 'Full name is required.');
+          hasError = true;
+        } else setError(fullname, '');
+
+        // Email
+        if (!email.value.trim()) {
+          setError(email, 'Email is required.');
+          hasError = true;
+        } else if (!email.checkValidity()) {
+          setError(email, 'Invalid email format.');
+          hasError = true;
+        } else setError(email, '');
+
+        // Phone
+        if (!phone.value.trim()) {
+          setError(phone, 'Phone number is required.');
+          hasError = true;
+        } else if (!phone.checkValidity()) {
+          setError(phone, 'Phone must be 0xxxxxxxxx or +84xxxxxxxxx.');
+          hasError = true;
+        } else setError(phone, '');
+
+        // Gender
+        if (!gender.value) {
+          setError(gender, 'Please select your gender.');
+          hasError = true;
+        } else setError(gender, '');
+
+        // Password
+        const strongPw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+        if (!password.value) {
+          setError(password, 'Password is required.');
+          hasError = true;
+        } else if (!strongPw.test(password.value)) {
+          setError(password, 'Password must contain at least 8 chars with upper, lower, number & symbol.');
+          hasError = true;
+        } else setError(password, '');
+
+        // Confirm
+        if (!confirm.value) {
+          setError(confirm, 'Please confirm your password.');
+          hasError = true;
+        } else if (confirm.value !== password.value) {
+          setError(confirm, 'Passwords do not match.');
+          hasError = true;
+        } else setError(confirm, '');
+
+        // Terms
+        const termsErr = form.querySelector('.error-text[data-for="agreeTerms"]');
+        if (!agreeTerms.checked) {
+          if (termsErr) termsErr.textContent = 'You must agree to the terms.';
+          hasError = true;
+        } else if (termsErr) termsErr.textContent = '';
+
+        if (hasError) {
+          e.preventDefault();
+          const firstErrInput = form.querySelector('.input.error, select.error');
+          if (firstErrInput) firstErrInput.focus();
+          return;
+        }
+
+        e.preventDefault(); // demo: not submitting to server
+        const user = {
+          username: username.value.trim(),
+          fullname: fullname.value.trim(),
+          email: email.value.trim(),
+          phone: phone.value.trim(),
+          address: address.value.trim(),
+          gender: gender.value,
+          createdAt: new Date().toISOString()
+        };
+        // Save demo
+        localStorage.setItem('dangvjp_user', JSON.stringify(user));
+        alert('Registration successful! Please log in.');
+        window.location.href = 'login.html';
+      });
+
+      // Clear error when typing again
+      form.querySelectorAll('.input, select').forEach(el => {
+        el.addEventListener('input', () => setError(el, ''));
+        el.addEventListener('change', () => setError(el, ''));
+      });
+    })();
+  </script>
+</body>
+</html>
